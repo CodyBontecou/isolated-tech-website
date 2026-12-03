@@ -10,7 +10,8 @@ import { getCurrentUser } from "@/lib/auth/middleware";
 import { getEnv } from "@/lib/cloudflare-context";
 import { queries } from "@/lib/db";
 import { getPlatforms } from "@/lib/app-data";
-import { AppNav, AppFooter, ReviewsSection } from "@/components/app-page";
+import { AppNav, AppFooter, ReviewsSection, unifyReviews } from "@/components/app-page";
+import { buildAppJsonLd, serializeJsonLd } from "@/lib/app-structured-data";
 import type { App, AppPageConfig, Review, AppStoreReview, CombinedReviewStats } from "@/components/app-page";
 
 async function getApp(slug: string): Promise<App | null> {
@@ -446,34 +447,26 @@ export default async function AppPage({ params }: { params: Promise<{ slug: stri
     tabs.push({ id: "blog", label: "Blog", count: articleCounts.blog });
   }
 
-  // Structured data for rich search results
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+  // Structured data for rich search results. Ratings come only from the
+  // reviews listed in the Reviews tab; none are added when there are none.
+  const jsonLd = buildAppJsonLd({
     name: app.name,
-    description: app.tagline || app.description?.slice(0, 160),
-    applicationCategory: "DeveloperApplication",
-    operatingSystem: platforms.includes("ios") ? "iOS" : "macOS",
-    offers: {
-      "@type": "Offer",
-      price: isFree ? 0 : (app.min_price_cents / 100).toFixed(2),
-      priceCurrency: "USD",
-      availability: "https://schema.org/InStock",
-    },
-    image: app.icon_url || undefined,
-    url: `https://isolated.tech/apps/${app.slug}`,
-    publisher: {
-      "@type": "Organization",
-      name: "Isolated Tech",
-      url: "https://isolated.tech",
-    },
-  };
+    slug: app.slug,
+    tagline: app.tagline,
+    description: app.description,
+    iconUrl: app.icon_url,
+    platforms,
+    isFree,
+    minPriceCents: app.min_price_cents,
+    reviewStats,
+    reviews: unifyReviews(reviews ?? [], appStoreReviews ?? []),
+  });
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <AppNav user={user} redirectPath={`/apps/${app.slug}`} />
 
