@@ -6,6 +6,7 @@ import { getEnv } from "@/lib/cloudflare-context";
 import { getCurrentUser } from "@/lib/auth/middleware";
 import { AppNav, AppFooter } from "@/components/app-page";
 import { FAQAccordion } from "./faq-accordion";
+import { canonicalAlternates } from "@/lib/sitemap";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -64,6 +65,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `FAQ — ${app.name} — ISOLATED.TECH`,
     description: `Frequently asked questions about ${app.name}`,
+    alternates: canonicalAlternates(`/apps/${app.slug}/faq`),
   };
 }
 

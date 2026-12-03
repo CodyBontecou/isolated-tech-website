@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./guide.css";
+import { canonicalAlternates } from "@/lib/sitemap";
 
 const title = "Pre-Formation Business Expenses in Hawaii";
 const description =
@@ -9,7 +10,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/guides/pre-formation-expenses-hawaii" },
+  alternates: canonicalAlternates("/guides/pre-formation-expenses-hawaii"),
   openGraph: { title, description, url: "/guides/pre-formation-expenses-hawaii" },
   twitter: { title, description },
 };

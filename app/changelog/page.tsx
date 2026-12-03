@@ -6,10 +6,12 @@ import { PlatformBadge } from "@/components/ui";
 import { formatDate } from "@/lib/formatting";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
+import { canonicalAlternates } from "@/lib/sitemap";
 
 export const metadata: Metadata = {
   title: "Ship Log — ISOLATED.TECH",
   description: "Recent updates and releases from all Isolated Tech apps.",
+  alternates: canonicalAlternates("/changelog"),
 };
 
 interface Update {

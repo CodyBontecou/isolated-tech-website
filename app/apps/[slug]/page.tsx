@@ -13,6 +13,7 @@ import { getPlatforms } from "@/lib/app-data";
 import { AppNav, AppFooter, ReviewsSection, unifyReviews } from "@/components/app-page";
 import { buildAppJsonLd, serializeJsonLd } from "@/lib/app-structured-data";
 import type { App, AppPageConfig, Review, AppStoreReview, CombinedReviewStats } from "@/components/app-page";
+import { canonicalAlternates } from "@/lib/sitemap";
 
 async function getApp(slug: string): Promise<App | null> {
   const env = getEnv();
@@ -157,9 +158,7 @@ export async function generateMetadata({
       description,
       images: [ogImageUrl],
     },
-    alternates: {
-      canonical: appUrl,
-    },
+    alternates: canonicalAlternates(`/apps/${app.slug}`),
   };
 }
 

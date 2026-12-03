@@ -6,6 +6,7 @@ import { getEnv } from "@/lib/cloudflare-context";
 import { getCurrentUser } from "@/lib/auth/middleware";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
+import { canonicalAlternates } from "@/lib/sitemap";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -59,6 +60,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${article.title} — Help — ISOLATED.TECH`,
     description: article.body.slice(0, 160).replace(/[#*_]/g, ''),
+    alternates: canonicalAlternates(`/help/${article.slug}`),
   };
 }
 

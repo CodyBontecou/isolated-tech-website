@@ -5,10 +5,12 @@ import { getEnv } from "@/lib/cloudflare-context";
 import { getCurrentUser } from "@/lib/auth/middleware";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
+import { canonicalAlternates } from "@/lib/sitemap";
 
 export const metadata: Metadata = {
   title: "Help Center — ISOLATED.TECH",
   description: "Get help with our apps. Find answers to common questions and troubleshooting guides.",
+  alternates: canonicalAlternates("/help"),
 };
 
 interface HelpArticle {

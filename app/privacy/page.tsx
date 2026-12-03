@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { SiteNav } from "@/components/site-nav";
+import { canonicalAlternates } from "@/lib/sitemap";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "Privacy Policy for ISOLATED.TECH.",
+  alternates: canonicalAlternates("/privacy"),
 };
 
 export default function PrivacyPage() {

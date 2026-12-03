@@ -6,6 +6,7 @@ import { query, queryOne } from "@/lib/db";
 import { getEnv } from "@/lib/cloudflare-context";
 import { getCurrentUser } from "@/lib/auth/middleware";
 import { AppNav, AppFooter } from "@/components/app-page";
+import { canonicalAlternates } from "@/lib/sitemap";
 
 // Custom styled articles that should redirect to their blog versions
 const CUSTOM_STYLED_ARTICLES: Record<string, string[]> = {
@@ -88,6 +89,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${article.title} — ${app.name} Guides — ISOLATED.TECH`,
     description: article.body.slice(0, 160).replace(/[#*_]/g, ""),
+    alternates: canonicalAlternates(`/apps/${app.slug}/guides/${article.slug}`),
   };
 }
 

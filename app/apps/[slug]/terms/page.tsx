@@ -4,6 +4,7 @@ import { getCurrentUser } from "@/lib/auth/middleware";
 import { getEnv } from "@/lib/cloudflare-context";
 import { queryOne } from "@/lib/db";
 import { SiteNav } from "@/components/site-nav";
+import { canonicalAlternates } from "@/lib/sitemap";
 
 interface App {
   id: string;
@@ -35,6 +36,7 @@ export async function generateMetadata({
   return {
     title: `Terms of Service — ${app.name} — ISOLATED.TECH`,
     description: `Terms of service for ${app.name}`,
+    alternates: canonicalAlternates(`/apps/${app.slug}/terms`),
   };
 }
 
