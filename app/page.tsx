@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { getEnv } from "@/lib/cloudflare-context";
@@ -15,6 +16,11 @@ import { BrandMark, PlusMark } from "@/components/brand-mark";
 import { StoreIconLinks } from "@/components/store-icons";
 import { CLIENT_WORK } from "@/lib/client-work";
 import { APP_CATALOG } from "@/lib/app-catalog";
+import { canonicalAlternates } from "@/lib/sitemap";
+
+export const metadata: Metadata = {
+  alternates: canonicalAlternates("/"),
+};
 
 interface App {
   id: string;

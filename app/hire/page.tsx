@@ -4,11 +4,13 @@ import { getCurrentUser } from "@/lib/auth/middleware";
 import { getEnv } from "@/lib/cloudflare-context";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
+import { canonicalAlternates } from "@/lib/sitemap";
 
 export const metadata: Metadata = {
   title: "Customer #1",
   description:
     "Subscribe as customer #1, lock in a founding price, and get the app you need built with you. Open source under AGPL-3.0.",
+  alternates: canonicalAlternates("/hire"),
 };
 
 const INQUIRY_HREF = "mailto:cody@isolated.tech?subject=Customer%20%231%20Inquiry";

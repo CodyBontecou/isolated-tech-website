@@ -5,10 +5,12 @@ import { getEnv } from "@/lib/cloudflare-context";
 import { getCurrentUser } from "@/lib/auth/middleware";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
+import { canonicalAlternates } from "@/lib/sitemap";
 
 export const metadata: Metadata = {
   title: "Roadmap — ISOLATED.TECH",
   description: "See what we're building next. Public roadmap powered by community feedback.",
+  alternates: canonicalAlternates("/roadmap"),
 };
 
 interface FeatureRequest {

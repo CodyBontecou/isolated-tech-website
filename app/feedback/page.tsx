@@ -6,10 +6,12 @@ import { getCurrentUser } from "@/lib/auth/middleware";
 import { FeedbackFilters } from "./components/feedback-filters";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
+import { canonicalAlternates } from "@/lib/sitemap";
 
 export const metadata: Metadata = {
   title: "Feedback — ISOLATED.TECH",
   description: "Vote on features, report bugs, and help shape the future of our apps.",
+  alternates: canonicalAlternates("/feedback"),
 };
 
 const PAGE_SIZE = 20;

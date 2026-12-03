@@ -5,11 +5,13 @@ import { getEnv } from "@/lib/cloudflare-context";
 import { CLIENT_WORK, CLIENT_WORK_STATS } from "@/lib/client-work";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
+import { canonicalAlternates } from "@/lib/sitemap";
 
 export const metadata: Metadata = {
   title: "Client Work — ISOLATED.TECH",
   description:
     "Selected websites designed and built for clients by ISOLATED.TECH. Positioning-first design, fast builds, and conversion-aware execution.",
+  alternates: canonicalAlternates("/work"),
 };
 
 export default async function WorkPage() {

@@ -6,6 +6,7 @@ import { getEnv } from "@/lib/cloudflare-context";
 import { queries, queryOne } from "@/lib/db";
 import { getPlatforms, hasBothPlatforms as checkBothPlatforms } from "@/lib/platform";
 import { SiteNav } from "@/components/site-nav";
+import { canonicalAlternates } from "@/lib/sitemap";
 
 interface App {
   id: string;
@@ -48,6 +49,7 @@ export async function generateMetadata({
   return {
     title: `Changelog — ${app.name} — ISOLATED.TECH`,
     description: `Version history and release notes for ${app.name}`,
+    alternates: canonicalAlternates(`/apps/${app.slug}/changelog`),
   };
 }
 

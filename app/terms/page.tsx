@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { SiteNav } from "@/components/site-nav";
+import { canonicalAlternates } from "@/lib/sitemap";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
   description: "Terms of Service for ISOLATED.TECH.",
+  alternates: canonicalAlternates("/terms"),
 };
 
 export default function TermsPage() {

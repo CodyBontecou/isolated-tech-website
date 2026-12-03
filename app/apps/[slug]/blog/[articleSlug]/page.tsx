@@ -6,6 +6,7 @@ import { query, queryOne } from "@/lib/db";
 import { getEnv } from "@/lib/cloudflare-context";
 import { getCurrentUser } from "@/lib/auth/middleware";
 import { AppNav, AppFooter } from "@/components/app-page";
+import { canonicalAlternates } from "@/lib/sitemap";
 
 interface Props {
   params: Promise<{ slug: string; articleSlug: string }>;
@@ -87,6 +88,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${post.title} — ${app.name} Blog — ISOLATED.TECH`,
     description: post.excerpt || post.body.slice(0, 160).replace(/[#*_]/g, ""),
+    alternates: canonicalAlternates(`/apps/${app.slug}/blog/${post.slug}`),
     openGraph: {
       title: post.title,
       description: post.excerpt || post.body.slice(0, 160).replace(/[#*_]/g, ""),

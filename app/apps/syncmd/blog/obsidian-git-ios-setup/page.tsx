@@ -3,11 +3,13 @@ import Link from "next/link";
 import { getEnv } from "@/lib/cloudflare-context";
 import { getCurrentUser } from "@/lib/auth/middleware";
 import { AppNav, AppFooter } from "@/components/app-page";
+import { canonicalAlternates } from "@/lib/sitemap";
 
 export const metadata: Metadata = {
   title: "How to Set Up Sync.md with Obsidian Git on iOS — Sync.md — ISOLATED.TECH",
   description:
     "A step-by-step guide to syncing your Obsidian vault with Git on iOS using Sync.md and the Obsidian Git plugin. Real version control on your iPhone.",
+  alternates: canonicalAlternates("/apps/syncmd/blog/obsidian-git-ios-setup"),
 };
 
 export default async function ObsidianGitGuide() {

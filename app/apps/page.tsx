@@ -5,11 +5,13 @@ import { queries } from "@/lib/db";
 import { AppFilters } from "@/app/components/app-filters";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
+import { canonicalAlternates } from "@/lib/sitemap";
 
 export const metadata: Metadata = {
   title: "Apps — ISOLATED.TECH",
   description:
     "iOS and macOS apps by Isolated Tech. Privacy-first, on-device processing, brutalist design.",
+  alternates: canonicalAlternates("/apps"),
 };
 
 interface App {

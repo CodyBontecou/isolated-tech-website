@@ -9,6 +9,7 @@ import { CommentSection } from "./comment-section";
 import { AuthorActions } from "./author-actions";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
+import { canonicalAlternates } from "@/lib/sitemap";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -109,6 +110,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${request.title} — Feedback — ISOLATED.TECH`,
     description: request.body.slice(0, 160),
+    alternates: canonicalAlternates(`/feedback/${request.id}`),
   };
 }
 
