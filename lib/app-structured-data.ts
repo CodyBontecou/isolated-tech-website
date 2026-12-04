@@ -18,6 +18,34 @@ export interface AppJsonLdInput {
   reviews?: UnifiedReview[];
 }
 
+/**
+ * schema.org applicationCategory per app, from each app's primary App Store
+ * genre (itunes.apple.com/lookup, checked 2026-12-04), mapped to the closest
+ * type Google supports for software apps:
+ * https://developers.google.com/search/docs/appearance/structured-data/software-app
+ * Apps not listed here get no applicationCategory rather than a guessed one.
+ */
+export const APP_CATEGORIES: Record<string, string> = {
+  healthmd: "HealthApplication", // Health & Fitness
+  voxboard: "UtilitiesApplication", // Productivity, Utilities
+  syncmd: "DeveloperApplication", // Developer Tools
+  whereday: "TravelApplication", // Navigation
+  imghost: "MultimediaApplication", // Photo & Video
+  elide: "MultimediaApplication", // Photo & Video
+  instareply: "UtilitiesApplication", // Productivity, Utilities
+};
+
+const OPERATING_SYSTEMS: Record<string, string> = {
+  ios: "iOS",
+  macos: "macOS",
+};
+
+/** Every store platform the app lists, e.g. "iOS, macOS". */
+export function operatingSystems(platforms: string[]): string | undefined {
+  const names = [...new Set(platforms.map((p) => OPERATING_SYSTEMS[p.trim().toLowerCase()]).filter(Boolean))];
+  return names.length > 0 ? names.join(", ") : undefined;
+}
+
 function isoDate(value: string): string | undefined {
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? undefined : date.toISOString().slice(0, 10);
@@ -36,8 +64,8 @@ export function buildAppJsonLd(input: AppJsonLdInput): Record<string, unknown> {
     "@type": "SoftwareApplication",
     name: input.name,
     description: input.tagline || input.description?.slice(0, 160),
-    applicationCategory: "DeveloperApplication",
-    operatingSystem: input.platforms.includes("ios") ? "iOS" : "macOS",
+    applicationCategory: APP_CATEGORIES[input.slug],
+    operatingSystem: operatingSystems(input.platforms),
     offers: {
       "@type": "Offer",
       price: input.isFree ? 0 : (input.minPriceCents / 100).toFixed(2),

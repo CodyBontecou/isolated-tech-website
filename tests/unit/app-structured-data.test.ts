@@ -27,6 +27,25 @@ function review(overrides: Partial<UnifiedReview> = {}): UnifiedReview {
 }
 
 describe("app page structured data", () => {
+  it("uses each app's own category instead of a blanket developer category", () => {
+    expect(buildAppJsonLd(base).applicationCategory).toBe("HealthApplication");
+    expect(buildAppJsonLd({ ...base, slug: "whereday" }).applicationCategory).toBe("TravelApplication");
+    expect(buildAppJsonLd({ ...base, slug: "syncmd" }).applicationCategory).toBe("DeveloperApplication");
+  });
+
+  it("leaves the category out for apps without a known one", () => {
+    const jsonLd = buildAppJsonLd({ ...base, slug: "unknown-app" });
+    expect(jsonLd.applicationCategory).toBeUndefined();
+    expect(JSON.parse(serializeJsonLd(jsonLd))).not.toHaveProperty("applicationCategory");
+  });
+
+  it("lists every store platform the app runs on", () => {
+    expect(buildAppJsonLd({ ...base, platforms: ["ios"] }).operatingSystem).toBe("iOS");
+    expect(buildAppJsonLd({ ...base, platforms: ["macos"] }).operatingSystem).toBe("macOS");
+    expect(buildAppJsonLd({ ...base, platforms: ["ios", "macos"] }).operatingSystem).toBe("iOS, macOS");
+    expect(buildAppJsonLd({ ...base, platforms: [] }).operatingSystem).toBeUndefined();
+  });
+
   it("is a SoftwareApplication without ratings when the app has no reviews", () => {
     const jsonLd = buildAppJsonLd({ ...base, reviewStats: { avg_rating: null, review_count: 0 }, reviews: [] });
     expect(jsonLd["@type"]).toBe("SoftwareApplication");
