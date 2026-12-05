@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ThemeToggle } from "./theme-toggle";
 import { BrandMark } from "./brand-mark";
+import { useT } from "@/components/i18n-provider";
 import { isFeatureEnabled } from "@/lib/feature-flags";
 
 interface SiteFooterProps {
@@ -10,6 +11,7 @@ interface SiteFooterProps {
 }
 
 export function SiteFooter({ showTagline = true }: SiteFooterProps) {
+  const t = useT();
   return (
     <footer className="store-footer">
       <div className="store-footer__main frame">
@@ -21,24 +23,24 @@ export function SiteFooter({ showTagline = true }: SiteFooterProps) {
             </span>
           </span>
           {showTagline && (
-            <span className="store-footer__tagline">Privacy-first apps and client websites. Built to ship.</span>
+            <span className="store-footer__tagline">{t("footer.tagline")}</span>
           )}
         </div>
         <div className="store-footer__links">
           <div className="store-footer__group">
-            <span className="store-footer__heading">Product</span>
-            <Link href="/apps">Apps</Link>
-            <Link href="/changelog">Updates</Link>
-            {isFeatureEnabled("sellerProgram") && <Link href="/seller">Sell with us</Link>}
+            <span className="store-footer__heading">{t("footer.product")}</span>
+            <Link href="/apps">{t("footer.apps")}</Link>
+            <Link href="/changelog">{t("footer.updates")}</Link>
+            {isFeatureEnabled("sellerProgram") && <Link href="/seller">{t("footer.sell")}</Link>}
           </div>
           <div className="store-footer__group">
-            <span className="store-footer__heading">Studio</span>
-            <Link href="/work">Client work</Link>
-            <Link href="/hire">Hire</Link>
-            <a href="/help">Help</a>
+            <span className="store-footer__heading">{t("footer.studio")}</span>
+            <Link href="/work">{t("footer.clientWork")}</Link>
+            <Link href="/hire">{t("footer.hire")}</Link>
+            <a href="/help">{t("footer.help")}</a>
           </div>
           <div className="store-footer__group">
-            <span className="store-footer__heading">Social</span>
+            <span className="store-footer__heading">{t("footer.social")}</span>
             <a href="https://instagram.com/isolated.tech" target="_blank" rel="noopener">
               Instagram
             </a>
@@ -51,9 +53,9 @@ export function SiteFooter({ showTagline = true }: SiteFooterProps) {
       <div className="store-footer__bottom frame">
         <span className="store-footer__copy">© 2026 ISOLATED.TECH</span>
         <div className="store-footer__legal">
-          <Link href="/privacy">Privacy</Link>
-          <Link href="/terms">Terms</Link>
-          <a href="mailto:cody@isolated.tech">Contact</a>
+          <Link href="/privacy">{t("footer.privacy")}</Link>
+          <Link href="/terms">{t("footer.terms")}</Link>
+          <a href="mailto:cody@isolated.tech">{t("footer.contact")}</a>
           <ThemeToggle />
         </div>
       </div>
