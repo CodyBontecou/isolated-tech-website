@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
+import { useT } from "@/components/i18n-provider";
 import { isFeatureEnabled } from "@/lib/feature-flags";
 
 interface NavLink {
@@ -20,21 +21,22 @@ export function MobileSiteNav({ isLoggedIn, isAdmin, isSeller }: MobileSiteNavPr
   const [isOpen, setIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
+  const t = useT();
 
   const navLinks: NavLink[] = [
-    { href: "/", text: "Home" },
-    { href: "/apps", text: "Apps" },
-    { href: "/work", text: "Client Work" },
-    { href: "/hire", text: "Hire" },
+    { href: "/", text: t("mobileNav.home") },
+    { href: "/apps", text: t("mobileNav.apps") },
+    { href: "/work", text: t("mobileNav.clientWork") },
+    { href: "/hire", text: t("mobileNav.hire") },
   ];
 
   const userLinks: NavLink[] = isLoggedIn
     ? [
-        ...(isAdmin ? [{ href: "/admin", text: "Admin" }] : []),
-        ...(isFeatureEnabled("sellerProgram") && isSeller && !isAdmin ? [{ href: "/seller", text: "Seller" }] : []),
-        { href: "/dashboard", text: "Dashboard" },
+        ...(isAdmin ? [{ href: "/admin", text: t("mobileNav.admin") }] : []),
+        ...(isFeatureEnabled("sellerProgram") && isSeller && !isAdmin ? [{ href: "/seller", text: t("mobileNav.seller") }] : []),
+        { href: "/dashboard", text: t("mobileNav.dashboard") },
       ]
-    : [{ href: "/auth/login", text: "Sign In" }];
+    : [{ href: "/auth/login", text: t("mobileNav.signIn") }];
 
   // Ensure portal target is available (client-side only)
   useEffect(() => {
@@ -84,7 +86,7 @@ export function MobileSiteNav({ isLoggedIn, isAdmin, isSeller }: MobileSiteNavPr
           <button
             className="mobile-site-menu__close"
             onClick={() => setIsOpen(false)}
-            aria-label="Close menu"
+            aria-label={t("mobileNav.closeMenu")}
           >
             ✕
           </button>
@@ -92,7 +94,7 @@ export function MobileSiteNav({ isLoggedIn, isAdmin, isSeller }: MobileSiteNavPr
 
         <nav className="mobile-site-menu__nav">
           <div className="mobile-site-menu__section">
-            <div className="mobile-site-menu__label">NAVIGATION</div>
+            <div className="mobile-site-menu__label">{t("mobileNav.navigation")}</div>
             {navLinks.map((link) => (
               <a
                 key={link.href}
@@ -108,7 +110,7 @@ export function MobileSiteNav({ isLoggedIn, isAdmin, isSeller }: MobileSiteNavPr
           </div>
 
           <div className="mobile-site-menu__section">
-            <div className="mobile-site-menu__label">ACCOUNT</div>
+            <div className="mobile-site-menu__label">{t("mobileNav.account")}</div>
             {userLinks.map((link) => (
               <a
                 key={link.href}
@@ -126,7 +128,7 @@ export function MobileSiteNav({ isLoggedIn, isAdmin, isSeller }: MobileSiteNavPr
                 onClick={handleSignOut}
                 className="mobile-site-menu__link mobile-site-menu__link--button"
               >
-                <span>Sign Out</span>
+                <span>{t("mobileNav.signOut")}</span>
               </button>
             )}
           </div>
@@ -141,7 +143,7 @@ export function MobileSiteNav({ isLoggedIn, isAdmin, isSeller }: MobileSiteNavPr
       <button
         className="mobile-site-toggle"
         onClick={() => setIsOpen(!isOpen)}
-        aria-label={isOpen ? "Close menu" : "Open menu"}
+        aria-label={isOpen ? t("mobileNav.closeMenu") : t("mobileNav.openMenu")}
         aria-expanded={isOpen}
       >
         <span className={`hamburger ${isOpen ? "hamburger--open" : ""}`}>
