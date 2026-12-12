@@ -1,0 +1,4 @@
+# Barrow Deeps guide moved from its first URL (Dec 2026)
+/wow/raids/blackmaw-hold /wow/raids/barrow-deeps/ 301
+/wow/raids/blackmaw-hold/ /wow/raids/barrow-deeps/ 301
+/wow/raids/blackmaw-hold/* /wow/raids/barrow-deeps/:splat 301
