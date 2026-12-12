@@ -114,6 +114,8 @@ table.loot th[scope=row]{white-space:nowrap}
 .prison div{padding:16px 24px 16px 0;border-bottom:1px solid var(--line)}
 .prison h3{font-size:16px;line-height:24px;font-weight:500}
 .prison p{font-size:14px;line-height:20px;color:var(--ink2);margin-top:4px}
+.by{margin-left:auto;flex:none;font-size:14px;color:var(--ink2);text-decoration:none}.by:hover{color:var(--ink)}
+.made{border-top:1px solid var(--line);padding-block:48px}.made .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}.made p{max-width:68ch;color:var(--ink2)}.made b{color:var(--ink);font-weight:500}
 footer{border-top:1px solid var(--line);padding-block:64px;font-size:14px;line-height:20px;color:var(--ink2)}
 footer h2{font-size:24px;line-height:32px;letter-spacing:-.04em;color:var(--ink)}
 footer ul{padding-left:1.1em;margin:16px 0}
@@ -129,7 +131,7 @@ footer li{margin-top:6px}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').tHead.rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="top"><div class="wrap"><b>Barrow Deeps</b><nav aria-label="Sections"><a href="#overview">Overview</a><a href="#chillhowl">Chillhowl</a><a href="#amethrax">Amethrax</a><a href="#tangleclaw">Elder Tangleclaw</a><a href="#khalith">Khalith &amp; Arrax</a><a href="#well">Well of Sorrow</a><a href="#prison">Prison key</a><a href="#sources">Sources</a></nav></div></header>
+<header class="top"><div class="wrap"><b>Barrow Deeps</b><nav aria-label="Sections"><a href="#overview">Overview</a><a href="#chillhowl">Chillhowl</a><a href="#amethrax">Amethrax</a><a href="#tangleclaw">Elder Tangleclaw</a><a href="#khalith">Khalith &amp; Arrax</a><a href="#well">Well of Sorrow</a><a href="#prison">Prison key</a><a href="#sources">Sources</a></nav><a class="by" href="https://isolated.tech/?utm_source=barrow-deeps-guide&amp;utm_medium=referral">isolated.tech</a></div></header>
 <main>
 <section class="hero"><div class="wrap">
  <div class="g12">
@@ -263,6 +265,10 @@ footer li{margin-top:6px}
 </div></section>
 </main>
 
+<section class="made"><div class="wrap">
+ <p><b>Made by isolated.tech.</b> I build small, focused software, and you can be customer #1: a monthly subscription gets you the app you need, built around how you work.</p>
+ <a class="btn" href="https://isolated.tech/hire?utm_source=barrow-deeps-guide&amp;utm_medium=referral">Become customer #1 ↗</a>
+</div></section>
 <footer id="sources"><div class="wrap">
  <h2>Sources</h2>
  <ul>
