@@ -127,6 +127,7 @@ table.loot th[scope=row]{white-space:nowrap}
 .loot td:nth-child(3){padding-right:24px}
 .prison{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:40px;border-top:1px solid var(--line)}
 .prison div{padding:16px 24px 16px 0;border-bottom:1px solid var(--line)}
+.prison h3{display:flex;align-items:center;gap:8px}.prison h3 .av{width:20px;height:20px}
 .zmaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin-top:40px}
 .zmap{margin:0}
 .zmap .zf{position:relative;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
@@ -213,7 +214,7 @@ a.play:hover{border-color:var(--strong);color:var(--ink)}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').tHead.rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="top"><div class="wrap"><b>Barrow Deeps</b><nav aria-label="Sections"><a href="#overview">Overview</a><a href="#getting-there">Getting there</a><a href="#watch">Watch along</a><a href="#chillhowl"><img class="nav-av" src="/wow/raids/barrow-deeps/img/boss/chillhowl.png" alt="" width="18" height="18" loading="lazy">Chillhowl</a><a href="#amethrax"><img class="nav-av" src="/wow/raids/barrow-deeps/img/boss/amethrax.png" alt="" width="18" height="18" loading="lazy">Amethrax</a><a href="#tangleclaw"><img class="nav-av" src="/wow/raids/barrow-deeps/img/boss/tangleclaw.png" alt="" width="18" height="18" loading="lazy">Elder Tangleclaw</a><a href="#khalith"><img class="nav-av" src="/wow/raids/barrow-deeps/img/boss/khalith.png" alt="" width="18" height="18" loading="lazy">Khalith &amp; Arrax</a><a href="#well"><img class="nav-av" src="/wow/raids/barrow-deeps/img/boss/well.png" alt="" width="18" height="18" loading="lazy">Well of Sorrow</a><a href="#prison">Prison key</a><a href="#sources">Sources</a></nav><a class="by" href="https://isolated.tech/?utm_source=barrow-deeps-guide&amp;utm_medium=referral">isolated.tech</a></div></header>
+<header class="top"><div class="wrap"><b>Barrow Deeps</b><nav aria-label="Sections"><a href="#overview">Overview</a><a href="#getting-there">Getting there</a><a href="#watch">Watch along</a><a href="#consumables">Consumables</a><a href="#chillhowl"><img class="nav-av" src="/wow/raids/barrow-deeps/img/boss/chillhowl.png" alt="" width="18" height="18" loading="lazy">Chillhowl</a><a href="#amethrax"><img class="nav-av" src="/wow/raids/barrow-deeps/img/boss/amethrax.png" alt="" width="18" height="18" loading="lazy">Amethrax</a><a href="#tangleclaw"><img class="nav-av" src="/wow/raids/barrow-deeps/img/boss/tangleclaw.png" alt="" width="18" height="18" loading="lazy">Elder Tangleclaw</a><a href="#khalith"><img class="nav-av" src="/wow/raids/barrow-deeps/img/boss/khalith.png" alt="" width="18" height="18" loading="lazy">Khalith &amp; Arrax</a><a href="#well"><img class="nav-av" src="/wow/raids/barrow-deeps/img/boss/well.png" alt="" width="18" height="18" loading="lazy">Well of Sorrow</a><a href="#prison">Prison key</a><a href="#sources">Sources</a></nav><a class="by" href="https://isolated.tech/?utm_source=barrow-deeps-guide&amp;utm_medium=referral">isolated.tech</a></div></header>
 <main>
 <section class="hero" id="overview"><div class="wrap">
  <div class="g12">
@@ -243,7 +244,7 @@ a.play:hover{border-color:var(--strong);color:var(--ink)}
  <h2>Getting there</h2>
  <p class="lede" style="margin-top:24px;max-width:720px">Three doors lead into the same cave, so pick the one nearest the boss you want. No attunement: any level 60 in a 10-player raid group can walk in. The lockout is weekly.</p>
  <div class="zmaps">
-  <figure class="zmap"><div class="zf"><img src="/wow/raids/barrow-deeps/img/zone-winterspring.jpg" alt="Winterspring zone map with a pin at the Barrow Deeps door, at the Ruins of Kel'Theril by Lake Kel'Theril in the middle of the zone, southwest of Everlook." width="1002" height="668" loading="lazy"><span class="pin l" style="left:50.4%;top:47.1%"><span>Barrow Deeps door</span></span></div><figcaption class="caption">Winterspring: Ruins of Kel'Theril, <span class="mono">50, 47</span>. Fly to Everlook.</figcaption></figure>
+  <figure class="zmap"><div class="zf"><img src="/wow/raids/barrow-deeps/img/zone-winterspring.jpg" alt="Winterspring zone map with a pin at the Barrow Deeps door, at the Ruins of Kel'Theril just southwest of Lake Kel'Theril, west of Everlook." width="1002" height="668" loading="lazy"><span class="pin l" style="left:50.4%;top:47.1%"><span>Barrow Deeps door</span></span></div><figcaption class="caption">Winterspring: Ruins of Kel'Theril, <span class="mono">50, 47</span>. Fly to Everlook.</figcaption></figure>
   <figure class="zmap"><div class="zf"><img src="/wow/raids/barrow-deeps/img/zone-hyjal.jpg" alt="Mount Hyjal zone map with a pin at the Barrow Deeps door in the north of the Tainted Foothills, south of the Summit of Eternity." width="1002" height="668" loading="lazy"><span class="pin l" style="left:68.9%;top:62.5%"><span>Barrow Deeps door</span></span></div><figcaption class="caption">Mount Hyjal: north edge of the Tainted Foothills, up a ramp, <span class="mono">69, 62</span>.</figcaption></figure>
  </div>
  <div class="prison">
@@ -251,7 +252,7 @@ a.play:hover{border-color:var(--strong);color:var(--ink)}
   <div><h3>Mount Hyjal door</h3><p>At the north edge of the Tainted Foothills in east-central Mount Hyjal, up a ramp, at <span class="mono">69, 62</span>. The nearest flight point is Tainted Foothills, about 700 yd away. This side holds Well of Sorrow and Khalith &amp; Arrax. <a class="mono" href="https://www.youtube.com/watch?v=rjgiGq1GTy8&amp;t=32s" data-seek="32">▶ 0:32</a></p></div>
   <div><h3>Blackmaw Hold portal</h3><p>Inside the Blackmaw Hold dungeon, right behind its last boss, Varrox Bleakhoof, so you clear the dungeon first. Skook says it takes you deep into the raid. <a class="mono" href="https://www.youtube.com/watch?v=rjgiGq1GTy8&amp;t=38s" data-seek="38">▶ 0:38</a></p></div>
  </div>
- <p class="caption" style="margin-top:24px">Pins sit at the coordinates Icy Veins and Warcraft Tavern give, which differ by about one map square; check in game. Zone maps from Warcraft Wiki. Flight point distances from RankedBoost. Both sides connect, so after Tangleclaw you can walk through to the Hyjal bosses instead of going back out.</p>
+ <p class="caption" style="margin-top:24px">Pins sit at the coordinates Icy Veins and Warcraft Tavern give, which differ by about one map square; check in game. Zone maps from Warcraft Wiki; Winterspring uses the Classic map, which matches the Classic coordinates WoW Forever uses. Flight point distances from RankedBoost. Both sides connect, so after Tangleclaw you can walk through to the Hyjal bosses instead of going back out.</p>
 </div></section>
 
 <section id="watch" class="sec"><div class="wrap">
@@ -284,6 +285,20 @@ a.play:hover{border-color:var(--strong);color:var(--ink)}
   <li><b>Resist</b>Frost for Chillhowl and Well, nature for Khalith, fire protection potions for Tangleclaw at 30%.</li>
  </ol>
 
+</div></section>
+
+<section id="consumables" class="sec"><div class="wrap">
+ <h2>Consumables beyond mana potions</h2>
+ <p class="lede">No open boss applies a disease or a curse, so leave those cures at home. There is one poison, on Khalith. Most of the value is in protection potions matched to each fight's damage type.</p>
+ <div class="prison">
+  <div><h3><img class="av" src="/wow/raids/barrow-deeps/img/boss/chillhowl.png" alt="" width="20" height="20" loading="lazy"> Chillhowl: frost</h3><p>Greater Frost Protection Potion for the Frigid Squall and Furious Smash window. Frost resistance helps; tanks can add Juju Chill.</p></div>
+  <div><h3><img class="av" src="/wow/raids/barrow-deeps/img/boss/amethrax.png" alt="" width="20" height="20" loading="lazy"> Amethrax</h3><p>Limited Invulnerability Potion for anyone who might pull threat after a Crystal Breaker knockback.</p></div>
+  <div><h3><img class="av" src="/wow/raids/barrow-deeps/img/boss/tangleclaw.png" alt="" width="20" height="20" loading="lazy"> Tangleclaw: fire</h3><p>Greater Fire Protection Potion, drunk at 30% when all four totems are up.</p></div>
+  <div><h3><img class="av" src="/wow/raids/barrow-deeps/img/boss/khalith.png" alt="" width="20" height="20" loading="lazy"> Khalith &amp; Arrax: nature, poison</h3><p>Greater Nature Protection Potion to absorb the Ruinous Blight hit, and nature resistance. Cleanse the poison with Paladin Cleanse, Druid Abolish Poison or Poison Cleansing Totem; Powerful Anti-Venom covers anyone they can't reach. Free Action Potion for the kiter, against the webs' slow.</p></div>
+  <div><h3><img class="av" src="/wow/raids/barrow-deeps/img/boss/well.png" alt="" width="20" height="20" loading="lazy"> Well of Sorrow: frost</h3><p>Greater Frost Protection Potion, health potions for the tank on Hydraulic Press, and full DPS consumables for the 4:00 enrage.</p></div>
+  <div><h3>Everyone, every boss</h3><p>Major Healing Potions, healthstones, Demonic or Dark Runes for healers, and bandages between pulls.</p></div>
+ </div>
+ <p class="caption" style="margin-top:16px">Protection potions share the 2-minute potion cooldown with mana and health potions, so healers choose between them on Khalith. Item names are from Classic; check they exist in Forever. The Free Action Potion use is our inference, not from a guide.</p>
 </div></section>
 
 <section id="chillhowl" class="sec"><div class="wrap">
