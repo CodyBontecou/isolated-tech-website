@@ -27,7 +27,7 @@
   },
   "dependencies": {
     "@cf-wasm/resvg": "^0.3.3",
-    "better-auth": "^1.7.7",
+    "better-auth": "^1.7.16",
     "kysely": "^0.28.17",
     "kysely-d1": "^0.4.0",
     "satori": "^0.19.2",
