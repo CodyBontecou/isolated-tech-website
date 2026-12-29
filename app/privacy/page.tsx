@@ -17,13 +17,13 @@ export default function PrivacyPage() {
         <article className="legal-card">
           <p className="legal-eyebrow">LEGAL</p>
           <h1 className="legal-title">Privacy Policy</h1>
-          <p className="legal-updated">Last updated: February 25, 2026</p>
+          <p className="legal-updated">Last updated: December 29, 2026</p>
 
           <section className="legal-section">
             <h2>1. Who We Are</h2>
             <p>
-              Isolated Tech operates ISOLATED.TECH, an app storefront and account platform for downloading and
-              managing software products.
+              ISOTECH LLC ("Isolated Tech", "we", "our", "us") operates ISOLATED.TECH, an app storefront and account
+              platform for downloading and managing software products.
             </p>
             <p>
               If you have questions about this policy, contact us at <a href="mailto:cody@isolated.tech">cody@isolated.tech</a>.
