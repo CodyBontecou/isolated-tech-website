@@ -21,6 +21,7 @@ const STATIC_ROUTES = [
   { path: "/", name: "Homepage" },
   { path: "/terms", name: "Terms of Service" },
   { path: "/privacy", name: "Privacy Policy" },
+  { path: "/apps/loupecut/privacy", name: "Loupecut Privacy Policy" },
 ];
 
 // ============================================================================
