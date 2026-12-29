@@ -17,13 +17,13 @@ export default function TermsPage() {
         <article className="legal-card">
           <p className="legal-eyebrow">LEGAL</p>
           <h1 className="legal-title">Terms of Service</h1>
-          <p className="legal-updated">Last updated: February 25, 2026</p>
+          <p className="legal-updated">Last updated: December 29, 2026</p>
 
           <section className="legal-section">
             <h2>1. Acceptance of Terms</h2>
             <p>
-              These Terms of Service ("Terms") govern your use of ISOLATED.TECH and related services operated by Isolated
-              Tech ("we", "our", "us"). By accessing or using the service, you agree to these Terms.
+              These Terms of Service ("Terms") govern your use of ISOLATED.TECH and related services operated by ISOTECH
+              LLC ("Isolated Tech", "we", "our", "us"). By accessing or using the service, you agree to these Terms.
             </p>
           </section>
 

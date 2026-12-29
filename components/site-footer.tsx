@@ -51,7 +51,7 @@ export function SiteFooter({ showTagline = true }: SiteFooterProps) {
         </div>
       </div>
       <div className="store-footer__bottom frame">
-        <span className="store-footer__copy">© 2026 ISOLATED.TECH</span>
+        <span className="store-footer__copy">© 2026 ISOLATED.TECH · Operated by ISOTECH LLC</span>
         <div className="store-footer__legal">
           <Link href="/privacy">{t("footer.privacy")}</Link>
           <Link href="/terms">{t("footer.terms")}</Link>
