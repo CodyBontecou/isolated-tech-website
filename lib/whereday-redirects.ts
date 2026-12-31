@@ -13,7 +13,8 @@ export function wheredayRedirect(request: Request): Response | null {
   }
 
   // Match whole slug segments only; retain article/asset paths and the query string.
-  const path = url.pathname.replace(
+  // /instareply is the marketing URL on Instarep.ly's App Store page.
+  const path = url.pathname.replace(/^\/instareply\/?$/, "/apps/instareply").replace(
     /^(\/(?:apps|api\/og|appcast)\/)(?:isome|iso-me)(?=\/|$|\.xml$)/,
     "$1whereday",
   );
