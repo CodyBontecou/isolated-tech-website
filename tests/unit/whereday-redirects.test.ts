@@ -31,4 +31,14 @@ describe("Whereday permanent redirects", () => {
     }
     expect(wheredayRedirect(new Request("https://isolated.tech/apps/isome", { method: "POST" }))).toBeNull();
   });
+
+  it("sends Instarep.ly's App Store marketing URL to its app page", () => {
+    for (const path of ["/instareply", "/instareply/"]) {
+      const response = wheredayRedirect(new Request(`https://isolated.tech${path}?ct=store`));
+      expect(response?.status).toBe(308);
+      expect(response?.headers.get("Location")).toBe("https://isolated.tech/apps/instareply?ct=store");
+    }
+    expect(wheredayRedirect(new Request("https://isolated.tech/instareply-other"))).toBeNull();
+    expect(wheredayRedirect(new Request("https://isolated.tech/apps/instareply"))).toBeNull();
+  });
 });
