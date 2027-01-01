@@ -1,3 +1,4 @@
+import { appStoreBanner } from "@/lib/app-store-banner";
 import { wheredayCampaignUrl } from "@/lib/whereday-campaigns";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -159,6 +160,7 @@ export async function generateMetadata({
       images: [ogImageUrl],
     },
     alternates: canonicalAlternates(`/apps/${app.slug}`),
+    other: appStoreBanner(getPageConfig(app.custom_page_config)?.ios_app_store_url?.trim()),
   };
 }
 
