@@ -161,7 +161,7 @@ export const APP_CATALOG: CatalogApp[] = [
     name: "Elide",
     icon: "/assets/app-icons/elide.jpg",
     tagline: "Edit audio and video like text. Private, on-device transcripts.",
-    website: "https://pocketcut.isolated.tech",
+    website: "https://elide.isolated.tech",
     links: [
       { platform: "ios", href: APP_STORE("elide-text-video-editor/id6796594117"), label: "App Store", note: "iPhone" },
     ],
