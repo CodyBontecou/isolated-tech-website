@@ -13,11 +13,11 @@ const siteUrl = "https://isolated.tech";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "ISOLATED.TECH — We build software.",
+    default: "ISOLATED.TECH — Apps and websites, designed and built",
     template: "%s — ISOLATED.TECH",
   },
   description:
-    "Isolated Tech is a one-person product studio: privacy-first apps for iOS, Android, Mac and the web, and open-source products built with founding customers.",
+    "The work of ISOLATED.TECH, a software studio. Apps for iOS, Android, Mac and the web, plus websites for clients, designed, built and shipped.",
   keywords: [
     "macOS apps",
     "iOS apps",
@@ -42,9 +42,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName: "ISOLATED.TECH",
-    title: "ISOLATED.TECH — We build software.",
+    title: "ISOLATED.TECH — Apps and websites, designed and built",
     description:
-      "Privacy-first apps for iOS, Android, Mac and the web, and open-source products built with founding customers.",
+      "Apps for iOS, Android, Mac and the web, plus websites for clients, designed, built and shipped by one studio.",
     images: [
       {
         url: "/og-image.png",
@@ -56,9 +56,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ISOLATED.TECH — We build software.",
+    title: "ISOLATED.TECH — Apps and websites, designed and built",
     description:
-      "Privacy-first apps for iOS, Android, Mac and the web, and open-source products built with founding customers.",
+      "Apps for iOS, Android, Mac and the web, plus websites for clients, designed, built and shipped by one studio.",
     images: ["/og-image.png"],
     creator: "@codybontecou",
   },

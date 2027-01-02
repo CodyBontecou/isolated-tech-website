@@ -7,30 +7,30 @@ import { SiteFooter } from "@/components/site-footer";
 import { canonicalAlternates } from "@/lib/sitemap";
 
 export const metadata: Metadata = {
-  title: "Customer #1",
+  title: "Hire us",
   description:
-    "Subscribe as customer #1, lock in a founding price, and get the app you need built with you. Open source under AGPL-3.0.",
+    "Hire ISOLATED.TECH, a software studio, to design and build your app or website. iOS, Android, Mac and the web.",
   alternates: canonicalAlternates("/hire"),
 };
 
-const INQUIRY_HREF = "mailto:cody@isolated.tech?subject=Customer%20%231%20Inquiry";
+const INQUIRY_HREF = "mailto:cody@isolated.tech?subject=Freelance%20project";
 
 const PROCESS = [
   {
-    title: "Scope",
-    body: "Tell me about the app you wish existed. We agree on a first version and a rough timeline.",
+    title: "Talk",
+    body: "Email us what you want built, who it's for and when you need it.",
   },
   {
-    title: "Subscribe",
-    body: "Start a small monthly subscription. That locks in your founding price.",
+    title: "Plan",
+    body: "We agree on what's included, the price and a timeline before we start.",
   },
   {
     title: "Build",
-    body: "I build what you need in short loops with you, shipping early and often. AI keeps the timeline short.",
+    body: "You see working versions early and often, and tell us what to change.",
   },
   {
-    title: "Grow",
-    body: "The product opens up to customers #2, #3 and beyond. You keep your founding price.",
+    title: "Launch",
+    body: "We put your website live, or get your app through store review.",
   },
 ];
 
@@ -43,48 +43,43 @@ export default async function HirePage() {
       <SiteNav user={user} activePage="hire" />
 
       <section className="hire-hero">
-        <p className="hire-hero__label">CUSTOMER #1</p>
-        <h1 className="hire-hero__title">Fund the app you want. Lock in the price.</h1>
+        <p className="hire-hero__label">FREELANCE</p>
+        <h1 className="hire-hero__title">Hire us to build your app or website.</h1>
         <p className="hire-hero__subtitle">
-          Subscribe as customer #1 for a small monthly amount, from $200/month, and I&apos;ll build the
-          product you need. Your founding price stays locked. I keep ownership, so the product can grow to
-          serve the customers who come after you. Everything is open source under AGPL-3.0.
+          We&apos;re a software studio founded by Cody Bontecou, and we take on freelance projects. We build apps
+          for iOS, Android, Mac and the web, and websites for businesses.
         </p>
         <div className="hire-hero__actions">
           <a href={INQUIRY_HREF} className="work-btn work-btn--primary">
-            BECOME CUSTOMER #1
+            START A PROJECT
           </a>
-          <Link href="/apps" className="work-btn work-btn--ghost">
-            SEE WHAT I&apos;VE SHIPPED
+          <Link href="/work" className="work-btn work-btn--ghost">
+            SEE OUR WORK
           </Link>
         </div>
       </section>
 
       <section className="hire-section">
         <div className="hire-section__panel">
-          <p className="hire-section__label">WHAT YOU GET</p>
-          <h2>Your product, built with you</h2>
+          <p className="hire-section__label">WHAT WE DO</p>
+          <h2>Apps and websites</h2>
           <ul>
-            <li>An app shaped around what you need, with you setting the priorities</li>
-            <li>Close collaboration and fast iterations</li>
-            <li>A founding price, locked in for as long as you use the product</li>
-            <li>Stop subscribing whenever you like. No long contract</li>
+            <li>iPhone, iPad, Apple Watch, Mac and Android apps</li>
+            <li>Web apps, with accounts, payments and APIs</li>
+            <li>New websites and redesigns for businesses</li>
+            <li>App Store and Google Play releases</li>
           </ul>
         </div>
 
         <div className="hire-section__panel">
-          <p className="hire-section__label">THE TERMS</p>
-          <h2>Plain and simple</h2>
+          <p className="hire-section__label">WORKING WITH US</p>
+          <h2>From first idea to launch</h2>
           <ul>
-            <li><strong>Price:</strong> from $200/month, agreed up front and locked in</li>
-            <li><strong>Ownership:</strong> I own the product, its brand and its direction</li>
-            <li><strong>Code:</strong> open source under AGPL-3.0, public from day one</li>
-            <li><strong>If I stop:</strong> the code is yours to take and run</li>
+            <li>You always know what we&apos;re working on</li>
+            <li>We handle both the design and the code</li>
+            <li>We agree on the scope and price up front</li>
+            <li>We run our own apps, so we know what happens after launch</li>
           </ul>
-          <p className="hire-section__note">
-            The locked price holds while the product stays sustainable to run. Others can use the code
-            too, under the same AGPL terms.
-          </p>
         </div>
       </section>
 
@@ -103,14 +98,14 @@ export default async function HirePage() {
 
       <section className="work-cta">
         <p className="work-cta__label">START</p>
-        <h2 className="work-cta__title">Have an app you wish existed?</h2>
+        <h2 className="work-cta__title">Have a project in mind?</h2>
         <p className="work-cta__text">
-          Tell me what it should do, who it&apos;s for and when you need it. I&apos;ll reply with whether
-          it&apos;s a fit and a first plan.
+          Tell us what it should do, who it&apos;s for and when you need it. We&apos;ll reply with whether
+          we&apos;re a good fit and what we&apos;d do first.
         </p>
         <div className="work-cta__actions">
           <a href={INQUIRY_HREF} className="work-btn work-btn--primary">
-            CONTACT CODY
+            EMAIL US
           </a>
         </div>
       </section>

@@ -790,7 +790,9 @@ h1, h2,
   display: flex;
   flex-direction: column;
   border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
   margin-right: -1px;
+  margin-bottom: -1px;
 }
 
 .home-work__image {
