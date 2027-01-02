@@ -179,7 +179,7 @@ function FeaturedApp({ app }: { app: App }) {
         <PlusMark corner="tl" />
         <PlusMark corner="tr" />
         <div className="home-split__copy">
-          <span className="eyebrow">01 — Featured app</span>
+          <span className="eyebrow">02 — Featured app</span>
           <div className="home-featured__title-row">
             <div className="home-featured__icon" id="hero-featured-icon">
               {app.icon_url ? (
@@ -246,7 +246,8 @@ export default async function HomePage() {
   const icons = Object.fromEntries(
     allApps.filter((app) => app.icon_url).map((app) => [app.slug, app.icon_url as string]),
   );
-  const featuredClientWork = CLIENT_WORK.slice(0, 2);
+  // The featured app has its own section, so leave it out of the selected work.
+  const selectedWork = CLIENT_WORK.filter((project) => project.slug !== featured?.slug).slice(0, 6);
   const featuredName = featured ? getAppDisplayName(featured.slug, featured.name) : null;
 
   return (
@@ -271,21 +272,18 @@ export default async function HomePage() {
                 </Link>
               )}
               <h1 id="home-title" className="home-hero__title">
-                Software that ships.
-                <br />
-                Built with customer #1.
+                We design, build and ship apps and websites.
               </h1>
               <p className="home-hero__subtitle">
-                A one-person product studio. Privacy-first apps for iOS, Android, Mac and the web, and new
-                products built with you as customer #1: lock in a founding price, get the app you need, and keep
-                the code, because it&apos;s all open source.
+                isolated.tech is a software studio founded by Cody Bontecou. We make our own apps for iOS, Android, Mac
+                and the web, and we take on freelance projects for clients. Here&apos;s what we&apos;ve built.
               </p>
               <div className="home-actions">
-                <Link href="/apps" className="home-btn home-btn--primary">
-                  Browse apps
+                <Link href="/work" className="home-btn home-btn--primary">
+                  See the work
                 </Link>
                 <Link href="/hire" className="home-btn home-btn--ghost">
-                  Become customer #1
+                  Hire us
                 </Link>
               </div>
             </div>
@@ -333,40 +331,24 @@ export default async function HomePage() {
             )}
           </div>
         </section>
-        {featured && <FeaturedApp app={featured} />}
 
-        {/* ALL APPS */}
-        <section className="band" id="apps" aria-labelledby="apps-title">
-          <div className="frame">
-            <SectionHeader index={featured ? "02" : "01"} label="Products" title="Every app" id="apps-title">
-              <p className="home-section__aside">
-                Small, focused tools for iOS, Android, Mac and the web, built and maintained in-house.
-              </p>
-            </SectionHeader>
-            <AppDirectory icons={icons} />
-          </div>
-        </section>
-
-        {/* CLIENT WORK */}
+        {/* SELECTED WORK */}
         <section className="band" id="work" aria-labelledby="work-title">
           <div className="frame">
             <SectionHeader
-              index={featured ? "03" : "02"}
+              index="01"
               label="Selected work"
-              title="Websites I've built"
+              title="Things we've built"
               id="work-title"
             >
               <div className="home-actions">
                 <Link href="/work" className="home-btn home-btn--ghost">
                   View all work →
                 </Link>
-                <Link href="/hire" className="home-btn home-btn--primary">
-                  Become customer #1
-                </Link>
               </div>
             </SectionHeader>
             <div className="home-work">
-              {featuredClientWork.map((project) => (
+              {selectedWork.map((project) => (
                 <article key={project.slug} className="home-work__card">
                   <a
                     href={project.primaryUrl}
@@ -379,11 +361,13 @@ export default async function HomePage() {
                     <img src={project.previewImage} alt="" loading="lazy" />
                   </a>
                   <div className="home-work__body">
-                    <span className="home-work__client">{project.client}</span>
+                    <span className="home-work__client">
+                      {project.client} · {project.kind === "client" ? "Client" : "Own product"}
+                    </span>
                     <h3 className="home-work__headline">{project.headline}</h3>
                     <p className="home-work__summary">{project.summary}</p>
                     <a href={project.primaryUrl} target="_blank" rel="noopener" className="home-work__link">
-                      Visit live site ↗<span className="sr-only"> ({project.client})</span>
+                      See it live ↗<span className="sr-only"> ({project.client})</span>
                     </a>
                   </div>
                 </article>
@@ -392,40 +376,53 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* CUSTOMER #1 */}
+        {featured && <FeaturedApp app={featured} />}
+
+        {/* ALL APPS */}
+        <section className="band" id="apps" aria-labelledby="apps-title">
+          <div className="frame">
+            <SectionHeader index={featured ? "03" : "02"} label="Products" title="Every app" id="apps-title">
+              <p className="home-section__aside">
+                Small, focused tools for iOS, Android, Mac and the web, built and maintained in-house.
+              </p>
+            </SectionHeader>
+            <AppDirectory icons={icons} />
+          </div>
+        </section>
+
+        {/* WORKING TOGETHER */}
         <section className="band" id="customer-1" aria-labelledby="how-title">
           <div className="frame">
             <SectionHeader
               index={featured ? "04" : "03"}
-              label="Customer #1"
-              title="Fund the app you want. Lock in the price."
+              label="Freelance"
+              title="Hire us for your project"
               id="how-title"
             >
               <p className="home-section__aside">
-                A small monthly subscription, from $200/month, makes you customer #1 of a product built around
-                what you need.
+                New apps, web apps, websites and redesigns, from the first idea to launch.
               </p>
             </SectionHeader>
             <ol className="home-steps">
               <li className="home-steps__item">
                 <span className="home-steps__index">[01]</span>
-                <h3>Lock in a founding price</h3>
-                <p>Subscribe as the first customer. Your price is set up front and stays locked.</p>
+                <h3>Talk</h3>
+                <p>Email us what you want built, who it&apos;s for and when you need it.</p>
               </li>
               <li className="home-steps__item">
                 <span className="home-steps__index">[02]</span>
-                <h3>Get what you need built</h3>
-                <p>We work closely and you set the priorities. AI-assisted development keeps the timeline short.</p>
+                <h3>Plan</h3>
+                <p>We agree on what&apos;s included, the price and a timeline before we start.</p>
               </li>
               <li className="home-steps__item">
                 <span className="home-steps__index">[03]</span>
-                <h3>Stay as long as it helps</h3>
-                <p>Stop subscribing whenever you like. The product keeps growing for customers #2, #3 and beyond.</p>
+                <h3>Build</h3>
+                <p>You see working versions early and often, and tell us what to change.</p>
               </li>
               <li className="home-steps__item">
                 <span className="home-steps__index">[04]</span>
-                <h3>Open source, AGPL-3.0</h3>
-                <p>I own the product and its direction. The code is public, so it&apos;s always yours to take and run.</p>
+                <h3>Launch</h3>
+                <p>We put your website live, or get your app through store review.</p>
               </li>
             </ol>
           </div>
@@ -439,15 +436,15 @@ export default async function HomePage() {
             <PlusMark corner="bl" />
             <PlusMark corner="br" />
             <h2 id="cta-title" className="home-cta__title">
-              Have an app you wish existed?
+              Have something you want built?
             </h2>
-            <p className="home-cta__subtitle">Be customer #1. Lock in a founding price and I&apos;ll build it with you.</p>
+            <p className="home-cta__subtitle">Tell us what it should do and who it&apos;s for.</p>
             <div className="home-actions home-actions--center">
               <Link href="/hire" className="home-btn home-btn--primary">
-                Become customer #1
+                Hire us
               </Link>
-              <Link href="/apps" className="home-btn home-btn--ghost">
-                Browse apps
+              <Link href="/work" className="home-btn home-btn--ghost">
+                See the work
               </Link>
             </div>
           </div>

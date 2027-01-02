@@ -91,7 +91,7 @@ test.describe("Mobile Sidebar Navigation", () => {
 
       await expect(nav.getByText("Home")).toBeVisible();
       await expect(nav.getByText("Apps")).toBeVisible();
-      await expect(nav.getByText("Client Work")).toBeVisible();
+      await expect(nav.getByText("Work", { exact: true })).toBeVisible();
       await expect(nav.getByText("Hire")).toBeVisible();
     });
 
@@ -159,7 +159,7 @@ test.describe("Mobile Sidebar Navigation", () => {
 
     test("should close when a nav link is clicked", async ({ page }) => {
       await openMobileMenu(page);
-      const workLink = page.locator(".mobile-site-menu__nav").getByText("Client Work");
+      const workLink = page.locator(".mobile-site-menu__nav").getByText("Work", { exact: true });
       await workLink.click();
 
       // Menu should close after navigation
@@ -247,9 +247,9 @@ test.describe("Mobile Sidebar Navigation", () => {
     test("menu content should be clickable (not blocked by nav)", async ({ page }) => {
       await openMobileMenu(page);
 
-      // The Client Work link should be clickable - if z-index is wrong, the nav
+      // The Work link should be clickable - if z-index is wrong, the nav
       // would intercept clicks
-      const workLink = page.locator(".mobile-site-menu__nav").getByText("Client Work");
+      const workLink = page.locator(".mobile-site-menu__nav").getByText("Work", { exact: true });
       await expect(workLink).toBeVisible();
 
       // Verify the link is actually interactive by checking it receives the click
